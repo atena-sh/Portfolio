@@ -1,10 +1,10 @@
-<!-- ===== web-detail/remi.html ===== -->
+<!-- ===== web-detail/ModaVibe.html ===== -->
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>رمی - اپلیکیشن برنامه‌ریزی</title>
+    <title>اورن - وبسایت فروشگاهی لباس</title>
     <link rel="stylesheet" href="../style.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <style>
@@ -160,25 +160,15 @@
             transition: all 0.35s;
             display: inline-block;
             font-family: Vazirmatn;
-            border: 1px solid var(--border);
-            color: var(--text);
-            background: transparent;
         }
 
-        .project-detail-info .project-links a:hover {
-            border-color: var(--accent);
-            transform: translateY(-4px);
-            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1);
-        }
-
-        .project-detail-info .project-links .btn-primary {
+        .project-links .btn-primary {
             background: var(--accent-gradient);
             color: #fff;
-            border: none;
             box-shadow: 0 10px 30px rgba(37, 99, 235, 0.25);
         }
 
-        .project-detail-info .project-links .btn-primary:hover {
+        .project-links .btn-primary:hover {
             transform: translateY(-4px);
             box-shadow: 0 20px 40px rgba(37, 99, 235, 0.4);
         }
@@ -465,7 +455,6 @@
             font-size: 36px;
             margin-bottom: 12px;
             display: block;
-            font-family: "Segoe UI", "Font Awesome 6 Free", sans-serif;
         }
 
         .more-info-card h4 {
@@ -675,13 +664,13 @@
 
         <div class="project-detail-header">
             <div class="project-detail-image">
-                <img src="../image/remi/app-emi.webp" alt="رمی" />
+                <img src="../image/shop/demo1.webp" alt="اورن" />
             </div>
             <div class="project-detail-info">
-                <span class="project-tag">Mobile App</span>
-                <h1>رمی</h1>
-                <p class="project-subtitle">اپلیکیشن برنامه‌ریزی مینیمال</p>
-                <p class="project-desc">یک اپلیکیشن برنامه‌ریزی ساده و مینیمال با طراحی سیاه و سفید. رمی به شما کمک می‌کند تسک‌ها، پروژه‌ها و یادداشت‌های خود را مدیریت کنید.</p>
+                <span class="project-tag">E-Commerce</span>
+                <h1>oren</h1>
+                <p class="project-subtitle">وبسایت فروشگاهی لباس</p>
+                <p class="project-desc">یک وبسایت فروشگاهی لباس کامل با پنل مدیریت، اتصال به درگاه پرداخت، صفحه محصولات، جزییات محصول، سبد خرید، سفارشات و جزییات سفارش‌ها.</p>
                 <div class="project-meta">
                     <div class="project-meta-item">
                         <label>Client</label>
@@ -693,18 +682,19 @@
                     </div>
                     <div class="project-meta-item">
                         <label>Role</label>
-                        <span>طراح UI/UX</span>
+                        <span>توسعه‌دهنده فول‌استک</span>
                     </div>
                     <div class="project-meta-item">
                         <label>Tech Stack</label>
-                        <span>React</span>
+                        <span>Flask, MySQL</span>
                     </div>
                 </div>
                 <div class="project-tech">
-                    <span>JavaScript</span>
+                    <span>Flask</span>
+                    <span>MySQL</span>
                     <span>HTML5</span>
                     <span>CSS3</span>
-                    <span>React</span>
+                    <span>JavaScript</span>
                 </div>
                 <div class="project-links">
                     <a href="#more-info" class="btn-primary">اطلاعات بیشتر</a>
@@ -715,24 +705,27 @@
         <div class="project-detail-content">
             <div class="project-detail-description">
                 <h3>درباره پروژه</h3>
-                <p>رمی یک اپلیکیشن برنامه‌ریزی مینیمال است که با طراحی ساده و تمیز خود، تجربه‌ای بدون حواس‌پرتی را برای کاربر فراهم می‌کند.</p>
+                <p>اورن یک وبسایت فروشگاهی لباس کامل است که با Flask و MySQL پیاده‌سازی شده. این پروژه شامل تمامی بخش‌های یک فروشگاه آنلاین لباس حرفه‌ای می‌باشد.</p>
                 
                 <h3>قابلیت‌ها</h3>
                 <ul class="project-features">
-                    <li>مدیریت تسک و پروژه</li>
-                    <li>یادداشت و یادآوری</li>
-                    <li>تایمر تمرکز</li>
-                    <li>موسیقی آرام‌بخش</li>
+                    <li>پنل مدیریت کامل</li>
+                    <li>اتصال به درگاه پرداخت</li>
+                    <li>صفحه محصولات لباس</li>
+                    <li>جزییات محصول</li>
+                    <li>سبد خرید</li>
+                    <li>سفارشات و جزییات</li>
                 </ul>
             </div>
             <div class="project-detail-sidebar">
                 <div class="sidebar-card">
                     <h4>تکنولوژی‌ها</h4>
                     <div class="tech-tags">
-                        <span>React</span>
-                        <span>JavaScript</span>
+                        <span>Flask</span>
+                        <span>MySQL</span>
                         <span>HTML5</span>
                         <span>CSS3</span>
+                        <span>JavaScript</span>
                     </div>
                 </div>
                 <div class="sidebar-card">
@@ -740,6 +733,16 @@
                     <div class="tech-tags">
                         <span>Figma</span>
                         <span>Photoshop</span>
+                    </div>
+                </div>
+                <div class="sidebar-card">
+                    <h4>ویژگی‌های سایت</h4>
+                    <div class="tech-tags">
+                        <span>پنل مدیریت</span>
+                        <span>درگاه پرداخت</span>
+                        <span>سبد خرید</span>
+                        <span>سفارشات</span>
+                        <span>محصولات</span>
                     </div>
                 </div>
             </div>
@@ -750,22 +753,22 @@
             <div class="gallery-scroll">
                 <div class="gallery-grid">
                     <div class="gallery-item" onclick="openLightbox(this)">
-                        <img src="../image/remi/demo1.webp" alt="صفحه اصلی" />
+                        <img src="../image/shop/Untitled-3.webp" alt="صفحه اصلی" />
                     </div>
                     <div class="gallery-item" onclick="openLightbox(this)">
-                        <img src="../image/remi/demo2.webp" alt="تسک‌ها" />
+                        <img src="../image/shop/Untitled-5.webp" alt="صفحه محصولات" />
                     </div>
                     <div class="gallery-item" onclick="openLightbox(this)">
-                        <img src="../image/remi/mockup.webp" alt="یادداشت‌ها" />
+                        <img src="../image/shop/Untitled-4.webp" alt="جزییات محصول" />
                     </div>
                     <div class="gallery-item" onclick="openLightbox(this)">
-                        <img src="../image/remi/mockup2.webp" alt="تایمر" />
+                        <img src="../image/shop/Untitled-6.webp" alt="سبد خرید" />
                     </div>
                     <div class="gallery-item" onclick="openLightbox(this)">
-                        <img src="../image/remi/modeboard.webp" alt="موسیقی" />
+                        <img src="../image/shop/Untitled-8.webp" alt="پنل مدیریت" />
                     </div>
                     <div class="gallery-item" onclick="openLightbox(this)">
-                        <img src="../image/remi/logo.webp" alt="پروفایل" />
+                        <img src="../image/shop/Untitled-7.webp" alt="سفارشات" />
                     </div>
                 </div>
             </div>
@@ -775,19 +778,19 @@
             <h3>اطلاعات بیشتر</h3>
             <div class="more-info-grid">
                 <div class="more-info-card">
-                    <span class="more-icon">🎯</span>
-                    <h4>هدف پروژه</h4>
-                    <p>ایجاد یک اپلیکیشن برنامه‌ریزی ساده و مینیمال که کاربر بدون حواس‌پرتی بتواند کارهای روزمره خود را مدیریت کند.</p>
+                    <span class="more-icon">🛒</span>
+                    <h4>سیستم فروشگاهی</h4>
+                    <p>مدیریت کامل محصولات، دسته‌بندی‌ها، موجودی و قیمت‌ها با پنل مدیریت اختصاصی.</p>
                 </div>
                 <div class="more-info-card">
-                    <span class="more-icon">⚡</span>
-                    <h4>چالش‌ها</h4>
-                    <p>طراحی رابط کاربری ساده و در عین حال کامل، بهینه‌سازی عملکرد و ایجاد تجربه کاربری روان و بدون lag.</p>
+                    <span class="more-icon">💳</span>
+                    <h4>درگاه پرداخت</h4>
+                    <p>اتصال به درگاه پرداخت آنلاین برای خرید آسان و امن کاربران.</p>
                 </div>
                 <div class="more-info-card">
-                    <span class="more-icon">💡</span>
-                    <h4>راه‌حل‌ها</h4>
-                    <p>استفاده از طراحی مینیمال سیاه و سفید، پیاده‌سازی با React و مدیریت state با استفاده از hooks.</p>
+                    <span class="more-icon">📦</span>
+                    <h4>مدیریت سفارشات</h4>
+                    <p>سیستم کامل مدیریت سفارشات با امکان پیگیری و جزییات هر سفارش.</p>
                 </div>
             </div>
         </div>
