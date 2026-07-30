@@ -1,10 +1,10 @@
-<!-- ===== web-detail/ModaVibe.html ===== -->
+<!-- ===== web-detail/remi.html ===== -->
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>اورن - وبسایت فروشگاهی لباس</title>
+    <title>رمی - اپلیکیشن برنامه‌ریزی</title>
     <link rel="stylesheet" href="../style.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <style>
@@ -160,15 +160,25 @@
             transition: all 0.35s;
             display: inline-block;
             font-family: Vazirmatn;
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: transparent;
         }
 
-        .project-links .btn-primary {
+        .project-detail-info .project-links a:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1);
+        }
+
+        .project-detail-info .project-links .btn-primary {
             background: var(--accent-gradient);
             color: #fff;
+            border: none;
             box-shadow: 0 10px 30px rgba(37, 99, 235, 0.25);
         }
 
-        .project-links .btn-primary:hover {
+        .project-detail-info .project-links .btn-primary:hover {
             transform: translateY(-4px);
             box-shadow: 0 20px 40px rgba(37, 99, 235, 0.4);
         }
@@ -455,6 +465,7 @@
             font-size: 36px;
             margin-bottom: 12px;
             display: block;
+            font-family: "Segoe UI", "Font Awesome 6 Free", sans-serif;
         }
 
         .more-info-card h4 {
@@ -472,7 +483,26 @@
             font-family: Vazirmatn;
         }
 
+        @media (max-width: 1024px) {
+            .project-detail-header {
+                gap: 40px;
+            }
+            .project-detail-content {
+                gap: 40px;
+            }
+            .gallery-item {
+                width: 170px;
+                height: 170px;
+            }
+            .gallery-grid {
+                gap: 14px;
+            }
+        }
+
         @media (max-width: 800px) {
+            .project-detail {
+                padding: 100px 0 40px;
+            }
             .project-detail-header {
                 grid-template-columns: 1fr;
                 gap: 30px;
@@ -492,12 +522,9 @@
             .project-features {
                 grid-template-columns: 1fr;
             }
-            .project-detail {
-                padding: 100px 0 40px;
-            }
             .gallery-item {
-                width: 160px;
-                height: 160px;
+                width: 150px;
+                height: 150px;
             }
             .gallery-grid {
                 gap: 12px;
@@ -514,6 +541,17 @@
                 grid-template-columns: 1fr;
                 gap: 15px;
             }
+            .project-detail-back {
+                font-size: 13px;
+                margin-bottom: 30px;
+            }
+            .project-detail-info .project-desc {
+                font-size: 15px;
+            }
+            .project-detail-info .project-tech span {
+                font-size: 11px;
+                padding: 3px 12px;
+            }
         }
 
         @media (max-width: 500px) {
@@ -521,25 +559,74 @@
                 padding: 80px 0 30px;
                 width: 95%;
             }
+            .project-detail-back {
+                font-size: 12px;
+                margin-bottom: 25px;
+            }
             .project-detail-info h1 {
                 font-size: 24px;
             }
+            .project-detail-info .project-subtitle {
+                font-size: 14px;
+            }
+            .project-detail-info .project-desc {
+                font-size: 14px;
+                line-height: 1.8;
+                margin-bottom: 20px;
+            }
             .project-detail-info .project-meta {
-                grid-template-columns: 1fr 1fr;
                 gap: 12px;
+                padding: 15px 0;
+                margin-bottom: 20px;
+            }
+            .project-meta-item label {
+                font-size: 10px;
+            }
+            .project-meta-item span {
+                font-size: 13px;
+            }
+            .project-detail-info .project-tech {
+                gap: 6px;
+                margin-bottom: 20px;
+            }
+            .project-detail-info .project-tech span {
+                font-size: 10px;
+                padding: 3px 10px;
             }
             .project-detail-info .project-links {
                 flex-direction: column;
             }
             .project-detail-info .project-links a {
                 text-align: center;
+                padding: 10px 20px;
+                font-size: 13px;
             }
             .project-detail-image img {
                 min-height: 180px;
             }
+            .project-detail-description h3 {
+                font-size: 16px;
+            }
+            .project-detail-description p {
+                font-size: 14px;
+            }
+            .project-features li {
+                font-size: 13px;
+                padding: 5px 12px;
+            }
+            .sidebar-card {
+                padding: 16px;
+            }
+            .sidebar-card h4 {
+                font-size: 13px;
+            }
+            .tech-tags span {
+                font-size: 11px;
+                padding: 3px 10px;
+            }
             .gallery-item {
-                width: 130px;
-                height: 130px;
+                width: 120px;
+                height: 120px;
                 border-radius: 12px;
             }
             .gallery-grid {
@@ -553,6 +640,19 @@
                 right: 15px;
                 font-size: 24px;
             }
+            .more-info-section h3 {
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
+            .more-info-card {
+                padding: 20px 18px;
+            }
+            .more-info-card h4 {
+                font-size: 15px;
+            }
+            .more-info-card p {
+                font-size: 13px;
+            }
         }
     </style>
 </head>
@@ -562,7 +662,6 @@
         <nav>
             <a href="../index.html">Home</a>
             <a href="../index.html#work">Work</a>
-            <a href="#">About</a>
             <a href="#">Contact</a>
         </nav>
         <div class="controls">
@@ -576,13 +675,13 @@
 
         <div class="project-detail-header">
             <div class="project-detail-image">
-                <img src="../image/shop/demo1.webp" alt="اورن" />
+                <img src="../image/remi/app-emi.webp" alt="رمی" />
             </div>
             <div class="project-detail-info">
-                <span class="project-tag">E-Commerce</span>
-                <h1>oren</h1>
-                <p class="project-subtitle">وبسایت فروشگاهی لباس</p>
-                <p class="project-desc">یک وبسایت فروشگاهی لباس کامل با پنل مدیریت، اتصال به درگاه پرداخت، صفحه محصولات، جزییات محصول، سبد خرید، سفارشات و جزییات سفارش‌ها.</p>
+                <span class="project-tag">Mobile App</span>
+                <h1>رمی</h1>
+                <p class="project-subtitle">اپلیکیشن برنامه‌ریزی مینیمال</p>
+                <p class="project-desc">یک اپلیکیشن برنامه‌ریزی ساده و مینیمال با طراحی سیاه و سفید. رمی به شما کمک می‌کند تسک‌ها، پروژه‌ها و یادداشت‌های خود را مدیریت کنید.</p>
                 <div class="project-meta">
                     <div class="project-meta-item">
                         <label>Client</label>
@@ -590,23 +689,22 @@
                     </div>
                     <div class="project-meta-item">
                         <label>Year</label>
-                        <span>۲۰۲۴</span>
+                        <span>۲۰۲۶</span>
                     </div>
                     <div class="project-meta-item">
                         <label>Role</label>
-                        <span>توسعه‌دهنده فول‌استک</span>
+                        <span>طراح UI/UX</span>
                     </div>
                     <div class="project-meta-item">
                         <label>Tech Stack</label>
-                        <span>Flask, MySQL</span>
+                        <span>React</span>
                     </div>
                 </div>
                 <div class="project-tech">
-                    <span>Flask</span>
-                    <span>MySQL</span>
+                    <span>JavaScript</span>
                     <span>HTML5</span>
                     <span>CSS3</span>
-                    <span>JavaScript</span>
+                    <span>React</span>
                 </div>
                 <div class="project-links">
                     <a href="#more-info" class="btn-primary">اطلاعات بیشتر</a>
@@ -617,27 +715,24 @@
         <div class="project-detail-content">
             <div class="project-detail-description">
                 <h3>درباره پروژه</h3>
-                <p>اورن یک وبسایت فروشگاهی لباس کامل است که با Flask و MySQL پیاده‌سازی شده. این پروژه شامل تمامی بخش‌های یک فروشگاه آنلاین لباس حرفه‌ای می‌باشد.</p>
+                <p>رمی یک اپلیکیشن برنامه‌ریزی مینیمال است که با طراحی ساده و تمیز خود، تجربه‌ای بدون حواس‌پرتی را برای کاربر فراهم می‌کند.</p>
                 
                 <h3>قابلیت‌ها</h3>
                 <ul class="project-features">
-                    <li>پنل مدیریت کامل</li>
-                    <li>اتصال به درگاه پرداخت</li>
-                    <li>صفحه محصولات لباس</li>
-                    <li>جزییات محصول</li>
-                    <li>سبد خرید</li>
-                    <li>سفارشات و جزییات</li>
+                    <li>مدیریت تسک و پروژه</li>
+                    <li>یادداشت و یادآوری</li>
+                    <li>تایمر تمرکز</li>
+                    <li>موسیقی آرام‌بخش</li>
                 </ul>
             </div>
             <div class="project-detail-sidebar">
                 <div class="sidebar-card">
                     <h4>تکنولوژی‌ها</h4>
                     <div class="tech-tags">
-                        <span>Flask</span>
-                        <span>MySQL</span>
+                        <span>React</span>
+                        <span>JavaScript</span>
                         <span>HTML5</span>
                         <span>CSS3</span>
-                        <span>JavaScript</span>
                     </div>
                 </div>
                 <div class="sidebar-card">
@@ -645,16 +740,6 @@
                     <div class="tech-tags">
                         <span>Figma</span>
                         <span>Photoshop</span>
-                    </div>
-                </div>
-                <div class="sidebar-card">
-                    <h4>ویژگی‌های سایت</h4>
-                    <div class="tech-tags">
-                        <span>پنل مدیریت</span>
-                        <span>درگاه پرداخت</span>
-                        <span>سبد خرید</span>
-                        <span>سفارشات</span>
-                        <span>محصولات</span>
                     </div>
                 </div>
             </div>
@@ -665,22 +750,22 @@
             <div class="gallery-scroll">
                 <div class="gallery-grid">
                     <div class="gallery-item" onclick="openLightbox(this)">
-                        <img src="../image/shop/Untitled-3.webp" alt="صفحه اصلی" />
+                        <img src="../image/remi/demo1.webp" alt="صفحه اصلی" />
                     </div>
                     <div class="gallery-item" onclick="openLightbox(this)">
-                        <img src="../image/shop/Untitled-5.webp" alt="صفحه محصولات" />
+                        <img src="../image/remi/demo2.webp" alt="تسک‌ها" />
                     </div>
                     <div class="gallery-item" onclick="openLightbox(this)">
-                        <img src="../image/shop/Untitled-4.webp" alt="جزییات محصول" />
+                        <img src="../image/remi/mockup.webp" alt="یادداشت‌ها" />
                     </div>
                     <div class="gallery-item" onclick="openLightbox(this)">
-                        <img src="../image/shop/Untitled-6.webp" alt="سبد خرید" />
+                        <img src="../image/remi/mockup2.webp" alt="تایمر" />
                     </div>
                     <div class="gallery-item" onclick="openLightbox(this)">
-                        <img src="../image/shop/Untitled-8.webp" alt="پنل مدیریت" />
+                        <img src="../image/remi/modeboard.webp" alt="موسیقی" />
                     </div>
                     <div class="gallery-item" onclick="openLightbox(this)">
-                        <img src="../image/shop/Untitled-7.webp" alt="سفارشات" />
+                        <img src="../image/remi/logo.webp" alt="پروفایل" />
                     </div>
                 </div>
             </div>
@@ -690,16 +775,19 @@
             <h3>اطلاعات بیشتر</h3>
             <div class="more-info-grid">
                 <div class="more-info-card">
-                    <h4>سیستم فروشگاهی</h4>
-                    <p>مدیریت کامل محصولات، دسته‌بندی‌ها، موجودی و قیمت‌ها با پنل مدیریت اختصاصی.</p>
+                    <span class="more-icon">🎯</span>
+                    <h4>هدف پروژه</h4>
+                    <p>ایجاد یک اپلیکیشن برنامه‌ریزی ساده و مینیمال که کاربر بدون حواس‌پرتی بتواند کارهای روزمره خود را مدیریت کند.</p>
                 </div>
                 <div class="more-info-card">
-                    <h4>درگاه پرداخت</h4>
-                    <p>اتصال به درگاه پرداخت آنلاین برای خرید آسان و امن کاربران.</p>
+                    <span class="more-icon">⚡</span>
+                    <h4>چالش‌ها</h4>
+                    <p>طراحی رابط کاربری ساده و در عین حال کامل، بهینه‌سازی عملکرد و ایجاد تجربه کاربری روان و بدون lag.</p>
                 </div>
                 <div class="more-info-card">
-                    <h4>مدیریت سفارشات</h4>
-                    <p>سیستم کامل مدیریت سفارشات با امکان پیگیری و جزییات هر سفارش.</p>
+                    <span class="more-icon">💡</span>
+                    <h4>راه‌حل‌ها</h4>
+                    <p>استفاده از طراحی مینیمال سیاه و سفید، پیاده‌سازی با React و مدیریت state با استفاده از hooks.</p>
                 </div>
             </div>
         </div>
@@ -737,6 +825,3 @@
     <script src="../script.js"></script>
 </body>
 </html>
-
-
-        

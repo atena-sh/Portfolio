@@ -478,7 +478,26 @@
             font-family: Inter;
         }
 
+        @media (max-width: 1024px) {
+            .project-detail-header {
+                gap: 40px;
+            }
+            .project-detail-content {
+                gap: 40px;
+            }
+            .gallery-item {
+                width: 170px;
+                height: 170px;
+            }
+            .gallery-grid {
+                gap: 14px;
+            }
+        }
+
         @media (max-width: 800px) {
+            .project-detail {
+                padding: 100px 0 40px;
+            }
             .project-detail-header {
                 grid-template-columns: 1fr;
                 gap: 30px;
@@ -498,12 +517,9 @@
             .project-features {
                 grid-template-columns: 1fr;
             }
-            .project-detail {
-                padding: 100px 0 40px;
-            }
             .gallery-item {
-                width: 160px;
-                height: 160px;
+                width: 150px;
+                height: 150px;
             }
             .gallery-grid {
                 gap: 12px;
@@ -520,6 +536,17 @@
                 grid-template-columns: 1fr;
                 gap: 15px;
             }
+            .project-detail-back {
+                font-size: 13px;
+                margin-bottom: 30px;
+            }
+            .project-detail-info .project-desc {
+                font-size: 15px;
+            }
+            .project-detail-info .project-tech span {
+                font-size: 11px;
+                padding: 3px 12px;
+            }
         }
 
         @media (max-width: 500px) {
@@ -527,25 +554,74 @@
                 padding: 80px 0 30px;
                 width: 95%;
             }
+            .project-detail-back {
+                font-size: 12px;
+                margin-bottom: 25px;
+            }
             .project-detail-info h1 {
                 font-size: 24px;
             }
+            .project-detail-info .project-subtitle {
+                font-size: 14px;
+            }
+            .project-detail-info .project-desc {
+                font-size: 14px;
+                line-height: 1.8;
+                margin-bottom: 20px;
+            }
             .project-detail-info .project-meta {
-                grid-template-columns: 1fr 1fr;
                 gap: 12px;
+                padding: 15px 0;
+                margin-bottom: 20px;
+            }
+            .project-meta-item label {
+                font-size: 10px;
+            }
+            .project-meta-item span {
+                font-size: 13px;
+            }
+            .project-detail-info .project-tech {
+                gap: 6px;
+                margin-bottom: 20px;
+            }
+            .project-detail-info .project-tech span {
+                font-size: 10px;
+                padding: 3px 10px;
             }
             .project-detail-info .project-links {
                 flex-direction: column;
             }
             .project-detail-info .project-links a {
                 text-align: center;
+                padding: 10px 20px;
+                font-size: 13px;
             }
             .project-detail-image img {
                 min-height: 180px;
             }
+            .project-detail-description h3 {
+                font-size: 16px;
+            }
+            .project-detail-description p {
+                font-size: 14px;
+            }
+            .project-features li {
+                font-size: 13px;
+                padding: 5px 12px;
+            }
+            .sidebar-card {
+                padding: 16px;
+            }
+            .sidebar-card h4 {
+                font-size: 13px;
+            }
+            .tech-tags span {
+                font-size: 11px;
+                padding: 3px 10px;
+            }
             .gallery-item {
-                width: 130px;
-                height: 130px;
+                width: 120px;
+                height: 120px;
                 border-radius: 12px;
             }
             .gallery-grid {
@@ -559,6 +635,19 @@
                 right: 15px;
                 font-size: 24px;
             }
+            .more-info-section h3 {
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
+            .more-info-card {
+                padding: 20px 18px;
+            }
+            .more-info-card h4 {
+                font-size: 15px;
+            }
+            .more-info-card p {
+                font-size: 13px;
+            }
         }
     </style>
 </head>
@@ -568,7 +657,6 @@
         <nav>
             <a href="../index.html">Home</a>
             <a href="../index.html#work">Work</a>
-            <a href="#">About</a>
             <a href="#">Contact</a>
         </nav>
         <div class="controls">
@@ -596,7 +684,7 @@
                     </div>
                     <div class="project-meta-item">
                         <label>Year</label>
-                        <span>۲۰۲۴</span>
+                        <span>۲۰۲۶</span>
                     </div>
                     <div class="project-meta-item">
                         <label>Role</label>
