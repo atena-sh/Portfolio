@@ -1,0 +1,736 @@
+<!-- ===== web-detail/remi.html ===== -->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>رمی - اپلیکیشن برنامه‌ریزی</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        .project-detail {
+            padding: 120px 0 60px;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-detail-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+            margin-bottom: 40px;
+            font-family: Vazirmatn;
+        }
+
+        .project-detail-back:hover {
+            color: var(--accent);
+        }
+
+        .project-detail-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .project-detail-image {
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--border);
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            min-height: 400px;
+            transition: transform 0.5s ease;
+        }
+
+        .project-detail-image:hover img {
+            transform: scale(1.02);
+        }
+
+        .project-detail-info h1 {
+            font-size: 38px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-family: Vazirmatn;
+        }
+
+        .project-detail-info .project-subtitle {
+            font-size: 16px;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-family: Vazirmatn;
+        }
+
+        .project-detail-info .project-tag {
+            display: inline-block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            background: rgba(37, 99, 235, 0.1);
+            padding: 4px 16px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            font-weight: 500;
+            font-family: Inter;
+        }
+
+        .project-detail-info .project-desc {
+            font-size: 16px;
+            line-height: 2;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            font-family: Vazirmatn;
+        }
+
+        .project-detail-info .project-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 20px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 25px;
+        }
+
+        .project-meta-item label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--secondary);
+            display: block;
+            margin-bottom: 4px;
+            font-family: Inter;
+        }
+
+        .project-meta-item span {
+            font-size: 15px;
+            color: var(--text);
+            font-weight: 500;
+            font-family: Vazirmatn;
+        }
+
+        .project-detail-info .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .project-detail-info .project-tech span {
+            padding: 4px 14px;
+            background: var(--border);
+            border-radius: 50px;
+            font-size: 12px;
+            color: var(--secondary);
+            font-family: Inter;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .project-detail-info .project-tech span:hover {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        .project-detail-info .project-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .project-detail-info .project-links a {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.35s;
+            display: inline-block;
+            font-family: Vazirmatn;
+            border: 1px solid var(--border);
+            color: var(--text);
+            background: transparent;
+        }
+
+        .project-detail-info .project-links a:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1);
+        }
+
+        .project-detail-info .project-links .btn-primary {
+            background: var(--accent-gradient);
+            color: #fff;
+            border: none;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.25);
+        }
+
+        .project-detail-info .project-links .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.4);
+        }
+
+        .project-detail-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+            margin-top: 60px;
+            padding-top: 60px;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-detail-description h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: var(--text);
+            font-family: Vazirmatn;
+        }
+
+        .project-detail-description h3:not(:first-child) {
+            margin-top: 30px;
+        }
+
+        .project-detail-description p {
+            font-size: 15px;
+            line-height: 2;
+            color: var(--secondary);
+            margin-bottom: 12px;
+            font-family: Vazirmatn;
+        }
+
+        .project-features {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .project-features li {
+            font-size: 14px;
+            color: var(--secondary);
+            padding: 6px 14px;
+            background: var(--border);
+            border-radius: 8px;
+            font-family: Vazirmatn;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .project-features li::before {
+            content: '✦';
+            color: var(--accent);
+            margin-left: 8px;
+        }
+
+        .project-features li:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .project-detail-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sidebar-card {
+            padding: 20px;
+            background: var(--border);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .sidebar-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.05);
+        }
+
+        .sidebar-card h4 {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 12px;
+            font-family: Vazirmatn;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-tags span {
+            padding: 4px 12px;
+            background: var(--bg);
+            border-radius: 50px;
+            font-size: 12px;
+            color: var(--secondary);
+            font-family: Vazirmatn;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .tech-tags span:hover {
+            border-color: var(--accent);
+            color: var(--text);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(37, 99, 235, 0.1);
+        }
+
+        .gallery-section {
+            margin-top: 60px;
+            padding-top: 60px;
+            border-top: 1px solid var(--border);
+        }
+
+        .gallery-scroll {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 10px 0 20px 0;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .gallery-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .gallery-scroll::-webkit-scrollbar-track {
+            background: var(--border);
+            border-radius: 10px;
+        }
+
+        .gallery-scroll::-webkit-scrollbar-thumb {
+            background: var(--accent-gradient);
+            border-radius: 10px;
+        }
+
+        .gallery-grid {
+            display: flex;
+            gap: 16px;
+            width: max-content;
+            padding: 0 10px;
+        }
+
+        .gallery-item {
+            flex: 0 0 auto;
+            width: 200px;
+            height: 200px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.2);
+            border: 1px solid var(--accent);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        body.light .gallery-item {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        body.light .gallery-item:hover {
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1);
+        }
+
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            padding: 40px;
+        }
+
+        .lightbox-overlay.active {
+            display: flex;
+        }
+
+        .lightbox-overlay img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: zoomIn 0.4s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            color: #fff;
+            font-size: 40px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 10000;
+            font-family: Inter;
+        }
+
+        .lightbox-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .more-info-section {
+            margin-top: 60px;
+            padding: 50px 0;
+            border-top: 1px solid var(--border);
+            scroll-margin-top: 100px;
+        }
+
+        .more-info-section h3 {
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--text);
+            font-family: Vazirmatn;
+            margin-bottom: 30px;
+        }
+
+        .more-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 25px;
+        }
+
+        .more-info-card {
+            padding: 30px 25px;
+            background: var(--border);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            text-align: center;
+        }
+
+        .more-info-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.05);
+        }
+
+        .more-info-card .more-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+            display: block;
+            font-family: "Segoe UI", "Font Awesome 6 Free", sans-serif;
+        }
+
+        .more-info-card h4 {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text);
+            font-family: Vazirmatn;
+            margin-bottom: 6px;
+        }
+
+        .more-info-card p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--secondary);
+            font-family: Vazirmatn;
+        }
+
+        @media (max-width: 800px) {
+            .project-detail-header {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .project-detail-image img {
+                min-height: 250px;
+            }
+            .project-detail-info h1 {
+                font-size: 30px;
+            }
+            .project-detail-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                margin-top: 40px;
+                padding-top: 40px;
+            }
+            .project-features {
+                grid-template-columns: 1fr;
+            }
+            .project-detail {
+                padding: 100px 0 40px;
+            }
+            .gallery-item {
+                width: 160px;
+                height: 160px;
+            }
+            .gallery-grid {
+                gap: 12px;
+            }
+            .lightbox-overlay {
+                padding: 20px;
+            }
+            .lightbox-close {
+                top: 20px;
+                right: 20px;
+                font-size: 30px;
+            }
+            .more-info-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .project-detail {
+                padding: 80px 0 30px;
+                width: 95%;
+            }
+            .project-detail-info h1 {
+                font-size: 24px;
+            }
+            .project-detail-info .project-meta {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .project-detail-info .project-links {
+                flex-direction: column;
+            }
+            .project-detail-info .project-links a {
+                text-align: center;
+            }
+            .project-detail-image img {
+                min-height: 180px;
+            }
+            .gallery-item {
+                width: 130px;
+                height: 130px;
+                border-radius: 12px;
+            }
+            .gallery-grid {
+                gap: 10px;
+            }
+            .lightbox-overlay {
+                padding: 10px;
+            }
+            .lightbox-close {
+                top: 15px;
+                right: 15px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">ATENA.</div>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../index.html#work">Work</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+        <div class="controls">
+            <button class="theme" aria-label="Toggle theme">☀</button>
+            <div class="lang">EN / FA</div>
+        </div>
+    </header>
+
+    <main class="project-detail">
+        <a href="../index.html#work" class="project-detail-back">← بازگشت</a>
+
+        <div class="project-detail-header">
+            <div class="project-detail-image">
+                <img src="../image/remi/app-emi.webp" alt="رمی" />
+            </div>
+            <div class="project-detail-info">
+                <span class="project-tag">Mobile App</span>
+                <h1>رمی</h1>
+                <p class="project-subtitle">اپلیکیشن برنامه‌ریزی مینیمال</p>
+                <p class="project-desc">یک اپلیکیشن برنامه‌ریزی ساده و مینیمال با طراحی سیاه و سفید. رمی به شما کمک می‌کند تسک‌ها، پروژه‌ها و یادداشت‌های خود را مدیریت کنید.</p>
+                <div class="project-meta">
+                    <div class="project-meta-item">
+                        <label>Client</label>
+                        <span>پروژه شخصی</span>
+                    </div>
+                    <div class="project-meta-item">
+                        <label>Year</label>
+                        <span>۲۰۲۴</span>
+                    </div>
+                    <div class="project-meta-item">
+                        <label>Role</label>
+                        <span>طراح UI/UX</span>
+                    </div>
+                    <div class="project-meta-item">
+                        <label>Tech Stack</label>
+                        <span>React</span>
+                    </div>
+                </div>
+                <div class="project-tech">
+                    <span>JavaScript</span>
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>React</span>
+                </div>
+                <div class="project-links">
+                    <a href="#more-info" class="btn-primary">اطلاعات بیشتر</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-detail-content">
+            <div class="project-detail-description">
+                <h3>درباره پروژه</h3>
+                <p>رمی یک اپلیکیشن برنامه‌ریزی مینیمال است که با طراحی ساده و تمیز خود، تجربه‌ای بدون حواس‌پرتی را برای کاربر فراهم می‌کند.</p>
+                
+                <h3>قابلیت‌ها</h3>
+                <ul class="project-features">
+                    <li>مدیریت تسک و پروژه</li>
+                    <li>یادداشت و یادآوری</li>
+                    <li>تایمر تمرکز</li>
+                    <li>موسیقی آرام‌بخش</li>
+                </ul>
+            </div>
+            <div class="project-detail-sidebar">
+                <div class="sidebar-card">
+                    <h4>تکنولوژی‌ها</h4>
+                    <div class="tech-tags">
+                        <span>React</span>
+                        <span>JavaScript</span>
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                    </div>
+                </div>
+                <div class="sidebar-card">
+                    <h4>ابزارهای طراحی</h4>
+                    <div class="tech-tags">
+                        <span>Figma</span>
+                        <span>Photoshop</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-section">
+            <h3 style="font-family:Vazirmatn; font-size:18px; font-weight:500; margin-bottom:20px; color:var(--text);">گالری تصاویر</h3>
+            <div class="gallery-scroll">
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="../image/remi/demo1.webp" alt="صفحه اصلی" />
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="../image/remi/demo2.webp" alt="تسک‌ها" />
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="../image/remi/mockup.webp" alt="یادداشت‌ها" />
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="../image/remi/mockup2.webp" alt="تایمر" />
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="../image/remi/modeboard.webp" alt="موسیقی" />
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="../image/remi/logo.webp" alt="پروفایل" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="more-info-section" id="more-info">
+            <h3>اطلاعات بیشتر</h3>
+            <div class="more-info-grid">
+                <div class="more-info-card">
+                    <h4>هدف پروژه</h4>
+                    <p>ایجاد یک اپلیکیشن برنامه‌ریزی ساده و مینیمال که کاربر بدون حواس‌پرتی بتواند کارهای روزمره خود را مدیریت کند.</p>
+                </div>
+                <div class="more-info-card">
+                    <h4>چالش‌ها</h4>
+                    <p>طراحی رابط کاربری ساده و در عین حال کامل، بهینه‌سازی عملکرد و ایجاد تجربه کاربری روان و بدون lag.</p>
+                </div>
+                <div class="more-info-card">
+                    <h4>راه‌حل‌ها</h4>
+                    <p>استفاده از طراحی مینیمال سیاه و سفید، پیاده‌سازی با React و مدیریت state با استفاده از hooks.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+        <img id="lightbox-img" src="" alt="بزرگنمایی" />
+    </div>
+
+    <script>
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+
+    <script src="../script.js"></script>
+</body>
+</html>

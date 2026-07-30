@@ -1,0 +1,582 @@
+<!-- ===== graphic-all.html (صفحه همه کارهای گرافیکی) ===== -->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>همه کارهای گرافیک - آتنا شریفی</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        .graphic-all {
+            padding: 120px 0 60px;
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .graphic-all-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+            margin-bottom: 40px;
+            font-family: Vazirmatn;
+        }
+
+        .graphic-all-back:hover {
+            color: var(--accent);
+        }
+
+        .graphic-all-header {
+            margin-bottom: 50px;
+        }
+
+        .graphic-all-header h1 {
+            font-size: 38px;
+            font-weight: 500;
+            color: var(--text);
+            font-family: Vazirmatn;
+            margin-bottom: 6px;
+        }
+
+        .graphic-all-header p {
+            font-size: 16px;
+            color: var(--secondary);
+            font-family: Vazirmatn;
+        }
+
+        /* بخش گالری پوسترها */
+        .graphic-all-posters {
+            margin-bottom: 60px;
+        }
+
+        .graphic-all-posters .poster-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .graphic-all-posters .poster-grid .poster-item {
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--border);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            aspect-ratio: 1/1;
+        }
+
+        .graphic-all-posters .poster-grid .poster-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .graphic-all-posters .poster-grid .poster-item:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.15);
+            border: 1px solid var(--accent);
+        }
+
+        .graphic-all-posters .poster-grid .poster-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .graphic-all-section {
+            margin-bottom: 60px;
+        }
+
+        .graphic-all-section h2 {
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--text);
+            font-family: Vazirmatn;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .graphic-all-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .graphic-all-item {
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--border);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            aspect-ratio: 1/1;
+        }
+
+        .graphic-all-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .graphic-all-item:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.15);
+            border: 1px solid var(--accent);
+        }
+
+        .graphic-all-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .graphic-all-item .item-label {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 11px;
+            color: #fff;
+            font-family: Vazirmatn;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .graphic-all-item:hover .item-label {
+            opacity: 1;
+        }
+
+        .graphic-all-item.main-item {
+            grid-column: span 2;
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .graphic-all-item.main-item .item-label {
+            font-size: 13px;
+            padding: 6px 20px;
+        }
+
+        .graphic-all-item.main-item img {
+            min-height: 300px;
+        }
+
+        .graphic-all-solo {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .graphic-all-solo .graphic-all-item {
+            aspect-ratio: 1/1;
+        }
+
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            padding: 40px;
+        }
+
+        .lightbox-overlay.active {
+            display: flex;
+        }
+
+        .lightbox-overlay img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: zoomIn 0.4s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 30px;
+            right: 40px;
+            color: #fff;
+            font-size: 40px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 10000;
+            font-family: Inter;
+        }
+
+        .lightbox-close:hover {
+            transform: rotate(90deg);
+        }
+
+        @media (max-width: 1024px) {
+            .graphic-all-item.main-item {
+                grid-column: span 1;
+                grid-row: span 1;
+                aspect-ratio: 1/1;
+            }
+            .graphic-all-item.main-item img {
+                min-height: auto;
+            }
+            .graphic-all-posters .poster-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .graphic-all {
+                padding: 100px 0 40px;
+                width: 95%;
+            }
+            .graphic-all-header h1 {
+                font-size: 28px;
+            }
+            .graphic-all-posters .poster-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 12px;
+            }
+            .graphic-all-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 14px;
+            }
+            .graphic-all-solo {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 12px;
+            }
+            .graphic-all-item .item-label {
+                font-size: 9px;
+                padding: 3px 10px;
+                bottom: 8px;
+            }
+            .lightbox-overlay {
+                padding: 20px;
+            }
+            .lightbox-close {
+                top: 20px;
+                right: 20px;
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .graphic-all-posters .poster-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 10px;
+            }
+            .graphic-all-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 10px;
+            }
+            .graphic-all-solo {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 10px;
+            }
+            .graphic-all-header h1 {
+                font-size: 22px;
+            }
+            .graphic-all-section h2 {
+                font-size: 18px;
+            }
+            .lightbox-overlay {
+                padding: 10px;
+            }
+            .lightbox-close {
+                top: 15px;
+                right: 15px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">ATENA.</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#work">Work</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+        <div class="controls">
+            <button class="theme" aria-label="Toggle theme">☀</button>
+            <div class="lang">EN / FA</div>
+        </div>
+    </header>
+
+    <main class="graphic-all">
+        <a href="index.html" class="graphic-all-back">← بازگشت به صفحه اصلی</a>
+
+        <div class="graphic-all-header">
+            <h1>همه کارهای گرافیک</h1>
+            <p>مجموعه‌ای از پروژه‌های طراحی پوستر، لوگو، هویت برند و بسته‌بندی</p>
+        </div>
+
+        <div class="graphic-all-section">
+            <h2>کافه میران</h2>
+            <div class="graphic-all-grid">
+                <div class="graphic-all-item main-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/miran/main-logo.webp" alt="طعم خانگی - لوگو اصلی" />
+                    <span class="item-label">لوگو اصلی</span>
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/miran/2.webp" alt="طعم خانگی ۲" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/miran/3.webp" alt="طعم خانگی ۳" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/miran/4.webp" alt="طعم خانگی ۴" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/miran/5.webp" alt="طعم خانگی ۵" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/miran/6.webp" alt="طعم خانگی ۶" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/miran/7.webp" alt="طعم خانگی ۷" />
+                </div>
+            </div>
+        </div>
+
+
+                <div class="graphic-all-section">
+            <h2>لوگو نانچه</h2>
+            <div class="graphic-all-grid">
+                <div class="graphic-all-item main-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/nunche/1.webp" alt="طعم خانگی - لوگو اصلی" />
+                    <span class="item-label">لوگو اصلی</span>
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/nunche/2.webp" alt="طعم خانگی ۳" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/nunche/3.webp" alt="طعم خانگی ۴" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/nunche/4.webp" alt="طعم خانگی ۵" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/nunche/5.webp" alt="طعم خانگی ۶" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/nunche/6.webp" alt="طعم خانگی ۷" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/nunche/7.webp" alt="طعم خانگی ۷" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/nunche/8.webp" alt="طعم خانگی ۷" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/nunche/9.webp" alt="طعم خانگی ۷" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/nunche/10.webp" alt="طعم خانگی ۷" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/nunche/11.webp" alt="طعم خانگی ۷" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/nunche/12.webp" alt="طعم خانگی ۷" />
+                </div>
+            </div>
+        </div>
+
+
+        <div class="graphic-all-section">
+            <h2>طعم خانگی</h2>
+            <div class="graphic-all-grid">
+                <div class="graphic-all-item main-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/tam-e-khaneghi/1.webp" alt="طعم خانگی - لوگو اصلی" />
+                    <span class="item-label">لوگو اصلی</span>
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/tam-e-khaneghi/2.webp" alt="طعم خانگی ۲" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/tam-e-khaneghi/3.webp" alt="طعم خانگی ۳" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/tam-e-khaneghi/4.webp" alt="طعم خانگی ۴" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/tam-e-khaneghi/5.webp" alt="طعم خانگی ۵" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/tam-e-khaneghi/6.webp" alt="طعم خانگی ۶" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/tam-e-khaneghi/7.webp" alt="طعم خانگی ۷" />
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش مورا -->
+        <div class="graphic-all-section">
+            <h2>Mora</h2>
+            <div class="graphic-all-grid">
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/mora/1.webp" alt="Mora ۱" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/mora/2.webp" alt="Mora ۲" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/mora/3.webp" alt="Mora ۳" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/mora/4.webp" alt="Mora ۴" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/mora/5.webp" alt="Mora ۵" />
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش BULO -->
+        <div class="graphic-all-section">
+            <h2>BULO</h2>
+            <div class="graphic-all-grid">
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/bulo/1.webp" alt="BULO ۱" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/bulo/2.webp" alt="BULO ۲" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/bulo/3.webp" alt="BULO ۳" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/bulo/4.webp" alt="BULO ۴" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/bulo/5.webp" alt="BULO ۵" />
+                </div>
+            </div>
+        </div>
+
+        <div class="graphic-all-posters">
+            <h2 style="font-size:24px; font-weight:500; color:var(--text); font-family:Vazirmatn; margin-bottom:25px; padding-bottom:10px; border-bottom:1px solid var(--border);">پوسترها</h2>
+            <div class="poster-grid">
+                <div class="poster-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/poster/1.webp" alt="پوستر ۱" />
+                </div>
+                <div class="poster-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/poster/2.webp" alt="پوستر ۲" />
+                </div>
+                <div class="poster-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/poster/3.webp" alt="پوستر ۳" />
+                </div>
+                <div class="poster-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/poster/4.webp" alt="پوستر ۴" />
+                </div>
+                <div class="poster-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/poster/5.webp" alt="پوستر ۵" />
+                </div>
+                <div class="poster-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/poster/6.webp" alt="پوستر ۶" />
+                </div>
+                <div class="poster-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/poster/7.webp" alt="پوستر ۷" />
+                </div>
+                <div class="poster-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/poster/8.webp" alt="پوستر ۸" />
+                </div>
+                <div class="poster-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/poster/9.webp" alt="پوستر ۹" />
+                </div>
+                <div class="poster-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/poster/10.webp" alt="پوستر ۱۰" />
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش لوگوهای تک -->
+        <div class="graphic-all-section">
+            <h2>سایر لوگوها</h2>
+            <div class="graphic-all-solo">
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/solo-logo/1.webp" alt="لوگو ۱" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/solo-logo/2.webp" alt="لوگو ۲" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/solo-logo/3.webp" alt="لوگو ۳" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/solo-logo/4.webp" alt="لوگو ۴" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/solo-logo/5.webp" alt="لوگو ۵" />
+                </div>
+                <div class="graphic-all-item" onclick="openLightbox(this)">
+                    <img src="image/graphic/solo-logo/6.webp" alt="لوگو 6" />
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+        <img id="lightbox-img" src="" alt="بزرگنمایی" />
+    </div>
+
+    <script>
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
